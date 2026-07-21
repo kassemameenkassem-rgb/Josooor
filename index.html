@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لغاتي — تعلم أي لغة في العالم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0A12;
+    --bg-2: #0F0F1B;
+    --surface-solid: #171726;
+    --surface-2: #1E1E30;
+    --line: #2A2A40;
+    --gold: #E8B84B;
+    --gold-soft: #F3D48A;
+    --violet: #8B7CF6;
+    --emerald: #2BC090;
+    --text: #F3F1EA;
+    --text-dim: #918DAC;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .display{ font-family:'El Messiri', serif; }
+  button, a{ font-family:'Tajawal', sans-serif; cursor:pointer; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+
+  .aurora{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(650px circle at 12% 10%, rgba(139,124,246,.16), transparent 55%),
+      radial-gradient(750px circle at 88% 8%, rgba(232,184,75,.10), transparent 55%),
+      radial-gradient(700px circle at 50% 95%, rgba(43,192,144,.09), transparent 55%);
+  }
+
+  main{ position:relative; z-index:1; }
+
+  /* ============ NAVBAR ============ */
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 48px;
+    position:sticky; top:0; z-index:20;
+    background: rgba(10,10,18,.92);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo-mark{ width:42px; height:42px; filter: drop-shadow(0 0 14px rgba(232,184,75,.45)); }
+  .logo-text{ font-family:'El Messiri'; font-weight:900; font-size:22px; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .nav-right{ display:flex; align-items:center; gap:12px; }
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{ font-size:14.5px; color:var(--text-dim); font-weight:700; transition:color .2s ease; }
+  .nav-links a:hover{ color: var(--gold-soft); }
+  .btn-nav{
+    padding:11px 22px; border-radius:100px; border:1px solid var(--line);
+    background: var(--surface-2); color:var(--text); font-weight:700; font-size:13.5px;
+    transition: border-color .2s ease;
+  }
+  .btn-nav:hover{ border-color: var(--gold); }
+  .menu-toggle{
+    display:none; width:40px; height:40px; border-radius:10px;
+    border:1px solid var(--line); background:var(--surface-2);
+    align-items:center; justify-content:center; flex-direction:column; gap:4px;
+  }
+  .menu-toggle span{ width:18px; height:2px; background:var(--text); border-radius:2px; transition: transform .2s ease, opacity .2s ease; }
+  .menu-toggle.open span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2){ opacity:0; }
+  .menu-toggle.open span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu{
+    display:none; position:fixed; top:69px; left:0; right:0; z-index:19;
+    background: rgba(10,10,18,.98); border-bottom:1px solid var(--line);
+    flex-direction:column; padding:10px 20px 18px;
+    transform: translateY(-8px); opacity:0; pointer-events:none;
+    transition: transform .18s ease, opacity .18s ease;
+  }
+  .mobile-menu.open{ transform:translateY(0); opacity:1; pointer-events:auto; }
+  .mobile-menu a{ padding:14px 4px; font-weight:700; color:var(--text); border-bottom:1px solid var(--line); font-size:15px; }
+  .mobile-menu a:last-child{ border-bottom:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    max-width: 1180px; margin: 0 auto;
+    padding: 90px 48px 60px;
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color: var(--gold-soft); font-weight:700; font-size:13px;
+    background: rgba(232,184,75,.08); border:1px solid rgba(232,184,75,.25);
+    padding:7px 14px; border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold); }
+  .hero h1{
+    font-family:'El Messiri'; font-weight:900; font-size: clamp(30px, 5.4vw, 48px); line-height:1.3; margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{ color:var(--text-dim); font-size:17px; line-height:1.9; max-width:520px; margin-bottom:34px; }
+  .hero-ctas{ display:flex; gap:14px; margin-bottom:36px; }
+  .btn-primary{
+    padding:17px 30px; border-radius:14px; border:none;
+    background: linear-gradient(90deg, var(--gold), #C9963A);
+    color:#1A1206; font-weight:900; font-size:15.5px;
+    box-shadow: 0 16px 32px -14px rgba(232,184,75,.55);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(232,184,75,.7); }
+  .btn-ghost{
+    padding:17px 26px; border-radius:14px; border:1px solid var(--line);
+    background: transparent; color:var(--text); font-weight:700; font-size:15px;
+    transition: border-color .2s ease, transform .18s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--gold); transform: translateY(-3px); }
+  .hero-stats{ display:flex; gap:32px; }
+  .hero-stats div b{ display:block; font-family:'El Messiri'; font-weight:900; font-size:24px; color:var(--gold-soft); }
+  .hero-stats div span{ font-size:12.5px; color:var(--text-dim); }
+
+  /* hero visual: rotating word wheel */
+  .hero-visual{ position:relative; height:420px; display:flex; align-items:center; justify-content:center; }
+  .orbit{
+    position:absolute; border-radius:50%; border:1px dashed var(--line);
+  }
+  .orbit.o1{ width:420px; height:420px; max-width:88vw; max-height:88vw; }
+  .orbit.o2{ width:300px; height:300px; max-width:62vw; max-height:62vw; }
+  .orbit-word{
+    position:absolute; top:50%; left:50%;
+    transform-origin: 0 0;
+    font-family:'El Messiri'; font-weight:900; font-size:15px;
+    background: var(--surface-solid); border:1px solid var(--line);
+    padding:8px 14px; border-radius:100px; color: var(--gold-soft);
+    white-space:nowrap;
+  }
+  .hero-center{
+    width:150px; height:150px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #23233A, #14141F);
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 60px -10px rgba(232,184,75,.35), inset 0 0 30px rgba(0,0,0,.5);
+    z-index:2;
+  }
+  .hero-center span{ font-size:46px; }
+
+  /* ============ SECTION HEADS ============ */
+  .section{ max-width:1180px; margin:0 auto; padding: 70px 48px; }
+  .section-head{ text-align:center; margin-bottom:44px; }
+  .section-head h2{ font-family:'El Messiri'; font-weight:900; font-size:30px; margin-bottom:10px; }
+  .section-head p{ color:var(--text-dim); font-size:15px; }
+
+  /* ============ FEATURES ============ */
+  .features{ display:grid; grid-template-columns: repeat(3, 1fr); gap:22px; }
+  .feature-card{
+    background: var(--surface-solid); border:1px solid var(--line); border-radius:18px; padding:28px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .feature-card:hover{ transform: translateY(-6px); border-color: var(--gold); }
+  .feature-icon{ font-size:28px; margin-bottom:16px; display:block; }
+  .feature-card h3{ font-family:'El Messiri'; font-weight:700; font-size:17px; margin-bottom:8px; }
+  .feature-card p{ color:var(--text-dim); font-size:14px; line-height:1.8; }
+
+  /* ============ LANGUAGES ============ */
+  .lang-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+  .lang-card{
+    background: var(--surface-solid); border-radius: 16px; padding: 22px;
+    border: 1px solid var(--line); text-align:right; position:relative; overflow:hidden;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .lang-card::before{
+    content:""; position:absolute; inset:-1px; border-radius:16px; padding:1px;
+    background: linear-gradient(135deg, var(--accent, var(--gold)), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity:0; transition: opacity .22s ease;
+  }
+  .lang-card:hover{ transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .lang-card:hover::before{ opacity:1; }
+  .lang-card .flag{ font-size:32px; margin-bottom:10px; display:block; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+  .lang-card .name{ font-family:'El Messiri'; font-weight:900; font-size:16px; margin-bottom:3px; }
+  .lang-card .native{ color:var(--text-dim); font-size:12px; }
+
+  /* ============ CTA BAND ============ */
+  .cta-band{
+    max-width:1180px; margin: 30px auto 90px; padding: 56px 48px;
+    background: linear-gradient(135deg, #1B1730, #14121F);
+    border: 1px solid var(--line); border-radius: 26px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+    position:relative; overflow:hidden;
+  }
+  .cta-band::before{
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(400px circle at 90% 20%, rgba(232,184,75,.14), transparent 60%);
+  }
+  .cta-band h3{ font-family:'El Messiri'; font-weight:900; font-size:24px; margin-bottom:8px; position:relative; }
+  .cta-band p{ color:var(--text-dim); font-size:14.5px; position:relative; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line);
+    padding: 40px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+    color: var(--text-dim); font-size:13px;
+    flex-wrap:wrap; gap:16px;
+  }
+  footer .foot-links{ display:flex; gap:22px; }
+  footer .foot-links a:hover{ color: var(--gold-soft); }
+
+  /* toast */
+  .toast{
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(140%);
+    background: var(--surface-solid); border:1px solid var(--gold); color:var(--gold-soft);
+    padding:14px 24px; border-radius:100px; font-weight:700; font-size:14px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,.6);
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
+    z-index:50; white-space:nowrap;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns:1fr; padding-top:50px; padding-bottom:40px; gap:34px; }
+    .hero-visual{ height:260px; order:-1; }
+    .features{ grid-template-columns:1fr; }
+    .navbar{ padding:14px 18px; }
+    .nav-links{ display:none; }
+    .menu-toggle{ display:flex; }
+    .section{ padding:46px 20px; }
+    .cta-band{ flex-direction:column; text-align:center; padding:36px 24px; margin:24px auto 60px; }
+  }
+  @media (max-width: 560px){
+    .hero{ padding: 40px 18px 8px; }
+    .eyebrow{ font-size:12px; padding:6px 12px; }
+    .hero p.lead{ font-size:15.5px; line-height:1.8; }
+    .hero-ctas{ flex-direction:column; gap:10px; }
+    .btn-primary, .btn-ghost{ width:100%; text-align:center; padding:15px 22px; }
+    .hero-stats{ gap:20px; flex-wrap:wrap; }
+    .hero-visual{ height:210px; }
+    .hero-center{ width:110px; height:110px; }
+    .hero-center span{ font-size:34px; }
+    .orbit-word{ font-size:12.5px; padding:6px 11px; }
+    .section-head h2{ font-size:24px; }
+    .lang-grid{ grid-template-columns: repeat(2, 1fr); gap:12px; }
+    .lang-card{ padding:16px; }
+    .lang-card .flag{ font-size:26px; margin-bottom:6px; }
+    .lang-card .name{ font-size:14px; }
+    .cta-band{ flex-direction:column; }
+    .cta-band button{ width:100%; }
+    footer{ flex-direction:column; text-align:center; padding:30px 20px; }
+    .toast{ left:16px; right:16px; transform:translateY(140%); width:auto; max-width:none; white-space:normal; text-align:center; }
+    .toast.show{ transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<main>
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="lm-core" cx="24" cy="24" r="9" fill="url(#g1)"/>
+        <g class="lm-ring">
+          <ellipse cx="24" cy="24" rx="21" ry="9" stroke="#8B7CF6" stroke-width="1.6" opacity=".55"/>
+          <circle class="lm-dot" cx="45" cy="24" r="3.2" fill="#E8B84B"/>
+        </g>
+        <g class="lm-ring2">
+          <ellipse cx="24" cy="24" rx="9" ry="21" stroke="#2BC090" stroke-width="1.6" opacity=".5"/>
+          <circle class="lm-dot" cx="24" cy="3" r="3" fill="#2BC090"/>
+        </g>
+        <defs>
+          <linearGradient id="g1" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8B84B"/>
+            <stop offset="1" stop-color="#8B7CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text">لغاتي</div>
+    </div>
+    <div class="nav-links">
+      <a href="#languages">اللغات</a>
+      <a href="#features">ليه لغاتي</a>
+      <a href="#cta">ابدأ الآن</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-nav" onclick="showToast('تسجيل الدخول هيتفعّل قريباً')">دخول</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#languages" onclick="closeMobileMenu()">اللغات</a>
+    <a href="#features" onclick="closeMobileMenu()">ليه لغاتي</a>
+    <a href="#cta" onclick="closeMobileMenu()">ابدأ الآن</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">منصة تعلم لغات عربية بالكامل</div>
+      <h1>اتعلم أي لغة، وابني <em>جسر</em> لثقافة جديدة</h1>
+      <p class="lead">لغاتي بتاخدك من أول كلمة لحد ما تتكلم بثقة، بدروس قصيرة ومستويات واضحة واختبارات بترد عليك فوراً.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">اختار لغتك دلوقتي</button>
+        <button class="btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">إزاي بيشتغل؟</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>18</b><span>لغة متاحة</span></div>
+        <div><b>3</b><span>مستويات لكل لغة</span></div>
+        <div><b>100%</b><span>بالعربي</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit o1" id="orbit1"></div>
+      <div class="orbit o2" id="orbit2"></div>
+      <div class="hero-center"><span>🌐</span></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>ليه تتعلم مع لغاتي</h2>
+      <p>تصميم بسيط، وتقدم واضح، وحافز يخليك مكمل</p>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <span class="feature-icon">🧭</span>
+        <h3>مسار واضح خطوة بخطوة</h3>
+        <p>كل لغة مقسّمة لمستويات مبتدئ ومتوسط ومتقدم، ومش بتفتح مستوى إلا لما تخلّص اللي قبله.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✅</span>
+        <h3>اختبارات فورية</h3>
+        <p>بعد كل درس اختبار قصير بيديك نتيجتك على طول، عشان تعرف فاهم قد إيه.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔥</span>
+        <h3>حافز يومي</h3>
+        <p>نقاط خبرة وستريك يومي بيخلوك مكمل بدل ما توقف بعد أول أسبوع.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LANGUAGES ============ -->
+  <section class="section" id="languages">
+    <div class="section-head">
+      <h2>اختار من 18 لغة</h2>
+      <p>دوس على أي لغة تحب تبدأ بيها</p>
+    </div>
+    <div class="lang-grid" id="langGrid"></div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <div class="cta-band" id="cta">
+    <div>
+      <h3>جاهز تبدأ رحلتك؟</h3>
+      <p>يوميًا خمس دقايق بس كافية تبدأ تفرق</p>
+    </div>
+    <button class="btn-primary" onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">ابدأ مجاناً</button>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="logo">
+      <svg class="logo-mark" style="width:26px;height:26px;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="lm-core" cx="24" cy="24" r="9" fill="url(#g2)"/>
+        <g class="lm-ring">
+          <ellipse cx="24" cy="24" rx="21" ry="9" stroke="#8B7CF6" stroke-width="1.6" opacity=".55"/>
+          <circle class="lm-dot" cx="45" cy="24" r="3.2" fill="#E8B84B"/>
+        </g>
+        <g class="lm-ring2">
+          <ellipse cx="24" cy="24" rx="9" ry="21" stroke="#2BC090" stroke-width="1.6" opacity=".5"/>
+          <circle class="lm-dot" cx="24" cy="3" r="3" fill="#2BC090"/>
+        </g>
+        <defs>
+          <linearGradient id="g2" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8B84B"/>
+            <stop offset="1" stop-color="#8B7CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>لغاتي © 2026</span>
+    </div>
+    <div class="foot-links">
+      <a href="#">عن لغاتي</a>
+      <a href="#">تواصل معنا</a>
+      <a href="#">الخصوصية</a>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const languages = [
+  { name:'الإنجليزية', native:'English', flag:'🇬🇧', accent:'#E8B84B' },
+  { name:'الفرنسية', native:'Français', flag:'🇫🇷', accent:'#8B7CF6' },
+  { name:'الإسبانية', native:'Español', flag:'🇪🇸', accent:'#FF7A59' },
+  { name:'الألمانية', native:'Deutsch', flag:'🇩🇪', accent:'#2BC090' },
+  { name:'الإيطالية', native:'Italiano', flag:'🇮🇹', accent:'#E4572E' },
+  { name:'التركية', native:'Türkçe', flag:'🇹🇷', accent:'#D63384' },
+  { name:'اليابانية', native:'日本語', flag:'🇯🇵', accent:'#F3D48A' },
+  { name:'الكورية', native:'한국어', flag:'🇰🇷', accent:'#8B7CF6' },
+  { name:'الصينية', native:'中文', flag:'🇨🇳', accent:'#E8B84B' },
+  { name:'الروسية', native:'Русский', flag:'🇷🇺', accent:'#2BC090' },
+  { name:'البرتغالية', native:'Português', flag:'🇵🇹', accent:'#FF7A59' },
+  { name:'الهولندية', native:'Nederlands', flag:'🇳🇱', accent:'#E4572E' },
+  { name:'السويدية', native:'Svenska', flag:'🇸🇪', accent:'#2BC090' },
+  { name:'اليونانية', native:'Ελληνικά', flag:'🇬🇷', accent:'#8B7CF6' },
+  { name:'الهندية', native:'हिन्दी', flag:'🇮🇳', accent:'#E8B84B' },
+  { name:'الإندونيسية', native:'Bahasa Indonesia', flag:'🇮🇩', accent:'#D63384' },
+  { name:'البولندية', native:'Polski', flag:'🇵🇱', accent:'#F3D48A' },
+  { name:'العربية', native:'العربية', flag:'🇸🇦', accent:'#2BC090' },
+];
+
+const grid = document.getElementById('langGrid');
+languages.forEach((l, idx) => {
+  const card = document.createElement('div');
+  card.className = 'lang-card';
+  card.style.setProperty('--accent', l.accent);
+  card.style.borderTop = `3px solid ${l.accent}`;
+  card.innerHTML = `
+    <span class="flag">${l.flag}</span>
+    <div class="name">${l.name}</div>
+    <div class="native">${l.native}</div>
+  `;
+  card.onclick = () => showToast(`صفحة ${l.name} هتتضاف قريباً 🚧`);
+  grid.appendChild(card);
+});
+
+/* hero orbit words */
+const orbitWords1 = ['Hello','مرحبا','Bonjour'];
+const orbitWords2 = ['こんにちは','Hola','안녕'];
+function placeOrbit(id, words){
+  const orbit = document.getElementById(id);
+  orbit.innerHTML = '';
+  const radius = orbit.clientWidth / 2;
+  words.forEach((w, i) => {
+    const angle = (360 / words.length) * i;
+    const el = document.createElement('div');
+    el.className = 'orbit-word';
+    el.textContent = w;
+    el.style.transform = `rotate(${angle}deg) translate(${radius}px) rotate(${-angle}deg)`;
+    orbit.appendChild(el);
+  });
+}
+function placeOrbits(){
+  placeOrbit('orbit1', orbitWords1);
+  placeOrbit('orbit2', orbitWords2);
+}
+placeOrbits();
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(placeOrbits, 200);
+});
+
+/* mobile menu */
+function toggleMobileMenu(){
+  document.getElementById('menuToggle').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu(){
+  document.getElementById('menuToggle').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* toast */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>

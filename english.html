@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعلم الإنجليزية من الصفر — لغاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0A12;
+    --bg-2: #0F0F1B;
+    --surface-solid: #171726;
+    --surface-2: #1E1E30;
+    --line: #2A2A40;
+    --gold: #E8B84B;
+    --gold-soft: #F3D48A;
+    --violet: #8B7CF6;
+    --emerald: #2BC090;
+    --sky: #5AA9E6;
+    --coral: #FF7A59;
+    --text: #F3F1EA;
+    --text-dim: #918DAC;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  button, a{ font-family:'Tajawal', sans-serif; cursor:pointer; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  :focus-visible{ outline: 2px solid var(--gold-soft); outline-offset:2px; }
+
+  .aurora{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(650px circle at 14% 6%, rgba(139,124,246,.14), transparent 55%),
+      radial-gradient(750px circle at 88% 10%, rgba(232,184,75,.09), transparent 55%),
+      radial-gradient(700px circle at 45% 98%, rgba(43,192,144,.08), transparent 55%);
+  }
+  main{ position:relative; z-index:1; }
+
+  /* ============ NAVBAR ============ */
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 48px;
+    position:sticky; top:0; z-index:20;
+    background: rgba(10,10,18,.92);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo-mark{ width:38px; height:38px; filter: drop-shadow(0 0 14px rgba(232,184,75,.45)); }
+  .logo-text{ font-family:'El Messiri'; font-weight:900; font-size:20px; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .nav-right{ display:flex; align-items:center; gap:12px; }
+  .nav-links{ display:flex; align-items:center; gap:30px; }
+  .nav-links a{ font-size:14px; color:var(--text-dim); font-weight:700; transition:color .2s ease; }
+  .nav-links a:hover{ color: var(--gold-soft); }
+  .btn-nav{
+    padding:10px 20px; border-radius:100px; border:1px solid var(--line);
+    background: var(--surface-2); color:var(--text); font-weight:700; font-size:13px;
+    transition: border-color .2s ease;
+  }
+  .btn-nav:hover{ border-color: var(--gold); }
+  .menu-toggle{
+    display:none; width:40px; height:40px; border-radius:10px;
+    border:1px solid var(--line); background:var(--surface-2);
+    align-items:center; justify-content:center; flex-direction:column; gap:4px;
+  }
+  .menu-toggle span{ width:18px; height:2px; background:var(--text); border-radius:2px; transition: transform .2s ease, opacity .2s ease; }
+  .menu-toggle.open span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2){ opacity:0; }
+  .menu-toggle.open span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu{
+    display:none; position:fixed; top:69px; left:0; right:0; z-index:19;
+    background: rgba(10,10,18,.98); border-bottom:1px solid var(--line);
+    flex-direction:column; padding:10px 20px 18px;
+    opacity:0; pointer-events:none; transition: opacity .18s ease;
+  }
+  .mobile-menu.open{ opacity:1; pointer-events:auto; }
+  .mobile-menu a{ padding:14px 4px; font-weight:700; color:var(--text); border-bottom:1px solid var(--line); font-size:15px; }
+  .mobile-menu a:last-child{ border-bottom:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    max-width: 1180px; margin: 0 auto;
+    padding: 74px 48px 50px;
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    color: var(--gold-soft); font-weight:700; font-size:13px;
+    background: rgba(232,184,75,.08); border:1px solid rgba(232,184,75,.25);
+    padding:7px 14px; border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px var(--gold); }
+  .hero h1{
+    font-family:'El Messiri'; font-weight:900; font-size: clamp(28px, 4.6vw, 44px); line-height:1.35; margin-bottom:18px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{ color:var(--text-dim); font-size:16.5px; line-height:1.9; max-width:520px; margin-bottom:30px; }
+  .hero-ctas{ display:flex; gap:14px; margin-bottom:32px; flex-wrap:wrap; }
+  .btn-primary{
+    padding:16px 28px; border-radius:14px; border:none;
+    background: linear-gradient(90deg, var(--gold), #C9963A);
+    color:#1A1206; font-weight:900; font-size:15px;
+    box-shadow: 0 16px 32px -14px rgba(232,184,75,.55);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(232,184,75,.7); }
+  .btn-ghost{
+    padding:16px 24px; border-radius:14px; border:1px solid var(--line);
+    background: transparent; color:var(--text); font-weight:700; font-size:14.5px;
+    transition: border-color .2s ease, transform .18s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--gold); transform: translateY(-3px); }
+  .hero-stats{ display:flex; gap:28px; flex-wrap:wrap; }
+  .hero-stats div b{ display:block; font-family:'El Messiri'; font-weight:900; font-size:22px; color:var(--gold-soft); }
+  .hero-stats div span{ font-size:12px; color:var(--text-dim); }
+
+  /* hero visual: static progress ladder icon */
+  .hero-visual{ position:relative; height:340px; display:flex; align-items:center; justify-content:center; }
+  .ladder{ display:flex; flex-direction:column-reverse; gap:12px; width:100%; max-width:280px; }
+  .ladder-step{
+    display:flex; align-items:center; gap:12px;
+    background: var(--surface-solid); border:1px solid var(--line);
+    border-radius:12px; padding:12px 16px;
+  }
+  .ladder-step .n{
+    width:30px; height:30px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'El Messiri'; font-weight:900; font-size:13px; color:#0A0A12;
+  }
+  .ladder-step .t{ font-size:13px; font-weight:700; color:var(--text-dim); }
+  .ladder-step:nth-child(1){ margin-inline-end:0; }
+  .ladder-step:nth-child(1) .n{ background: var(--emerald); }
+  .ladder-step:nth-child(2){ margin-inline-end:14px; }
+  .ladder-step:nth-child(2) .n{ background: var(--sky); }
+  .ladder-step:nth-child(3){ margin-inline-end:28px; }
+  .ladder-step:nth-child(3) .n{ background: var(--violet); }
+  .ladder-step:nth-child(4){ margin-inline-end:42px; }
+  .ladder-step:nth-child(4) .n{ background: var(--coral); }
+  .ladder-step:nth-child(5){ margin-inline-end:56px; }
+  .ladder-step:nth-child(5) .n{ background: var(--gold); }
+  .ladder-step:nth-child(5) .t{ color: var(--gold-soft); }
+
+  /* ============ SECTION HEADS ============ */
+  .section{ max-width:1180px; margin:0 auto; padding: 60px 48px; }
+  .section-head{ text-align:center; margin-bottom:40px; }
+  .section-head .kicker{ color:var(--gold-soft); font-weight:700; font-size:12.5px; letter-spacing:.5px; margin-bottom:8px; }
+  .section-head h2{ font-family:'El Messiri'; font-weight:900; font-size:28px; margin-bottom:10px; }
+  .section-head p{ color:var(--text-dim); font-size:14.5px; max-width:560px; margin:0 auto; }
+
+  /* ============ HOW IT WORKS ============ */
+  .how{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-bottom:8px; }
+  .how-card{ background:var(--surface-solid); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .how-card .ic{ font-size:22px; margin-bottom:10px; display:block; }
+  .how-card h4{ font-family:'El Messiri'; font-weight:900; font-size:15px; margin-bottom:6px; }
+  .how-card p{ color:var(--text-dim); font-size:13px; line-height:1.7; }
+
+  /* ============ LEVEL PATH ============ */
+  .levels-path{ display:flex; flex-direction:column; gap:22px; }
+  .level-row{
+    position:relative;
+    background: var(--surface-solid); border:1px solid var(--line); border-radius:22px;
+    padding:28px 30px; overflow:hidden;
+    border-inline-start: 4px solid var(--accent, var(--gold));
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .level-row:hover{ transform: translateY(-4px); }
+  .level-row .ghost-num{
+    position:absolute; top:6px; left:18px;
+    font-family:'El Messiri'; font-weight:900; font-size:64px;
+    color: var(--accent, var(--gold)); opacity:.1; line-height:1; pointer-events:none;
+  }
+  .level-top{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px; position:relative; }
+  .level-badge{
+    font-family:'El Messiri'; font-weight:900; font-size:13px;
+    color:#0A0A12; background: var(--accent, var(--gold));
+    padding:6px 14px; border-radius:100px;
+  }
+  .level-cefr{
+    font-size:12px; font-weight:700; color: var(--accent, var(--gold));
+    border: 1px solid var(--accent, var(--gold)); padding:4px 10px; border-radius:100px;
+  }
+  .level-row h3{ font-family:'El Messiri'; font-weight:900; font-size:21px; margin:10px 0 6px; position:relative; }
+  .level-row > p.tagline{ color:var(--text-dim); font-size:14px; line-height:1.8; max-width:640px; margin-bottom:18px; position:relative; }
+  .level-grid{ display:grid; grid-template-columns: 2fr 1fr; gap:26px; position:relative; align-items:start; }
+  .level-grid ul{ display:flex; flex-direction:column; gap:9px; }
+  .level-grid li{ color:var(--text); font-size:13.5px; line-height:1.6; display:flex; gap:8px; }
+  .level-grid li::before{ content:"✓"; color: var(--accent, var(--gold)); font-weight:900; flex-shrink:0; }
+  .level-side{ display:flex; flex-direction:column; gap:10px; }
+  .level-meta{
+    background: var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .level-meta .row{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-dim); }
+  .level-meta .row b{ color:var(--text); font-weight:700; }
+  .level-btn{
+    display:block; text-align:center; padding:13px 18px; border-radius:12px;
+    background: var(--accent, var(--gold)); color:#0A0A12; font-weight:900; font-size:14px;
+    transition: opacity .2s ease;
+  }
+  .level-btn:hover{ opacity:.85; }
+  @media (max-width: 760px){
+    .level-grid{ grid-template-columns:1fr; }
+    .level-row .ghost-num{ font-size:44px; top:14px; left:14px; }
+  }
+
+  /* ============ CTA BAND ============ */
+  .cta-band{
+    max-width:1180px; margin: 40px auto 80px; padding: 50px 48px;
+    background: linear-gradient(135deg, #1B1730, #14121F);
+    border: 1px solid var(--line); border-radius: 26px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+  }
+  .cta-band h3{ font-family:'El Messiri'; font-weight:900; font-size:22px; margin-bottom:6px; }
+  .cta-band p{ color:var(--text-dim); font-size:14px; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line);
+    padding: 36px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+    color: var(--text-dim); font-size:13px;
+    flex-wrap:wrap; gap:16px;
+  }
+  footer .foot-links{ display:flex; gap:22px; }
+  footer .foot-links a:hover{ color: var(--gold-soft); }
+
+  /* toast */
+  .toast{
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(140%);
+    background: var(--surface-solid); border:1px solid var(--gold); color:var(--gold-soft);
+    padding:14px 24px; border-radius:100px; font-weight:700; font-size:14px;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,.6);
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
+    z-index:50; white-space:nowrap;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+
+  @media (max-width: 900px){
+    .hero{ grid-template-columns:1fr; padding-top:44px; gap:30px; }
+    .hero-visual{ height:auto; order:-1; padding:20px 0; }
+    .how{ grid-template-columns:1fr; }
+    .navbar{ padding:14px 18px; }
+    .nav-links{ display:none; }
+    .menu-toggle{ display:flex; }
+    .section{ padding:42px 20px; }
+    .cta-band{ flex-direction:column; text-align:center; padding:32px 22px; margin:30px auto 50px; }
+  }
+  @media (max-width: 560px){
+    .hero{ padding: 34px 18px 6px; }
+    .hero-ctas{ flex-direction:column; }
+    .btn-primary, .btn-ghost{ width:100%; text-align:center; }
+    .level-row{ padding:22px 18px; }
+    footer{ flex-direction:column; text-align:center; padding:28px 20px; }
+    .toast{ left:16px; right:16px; transform:translateY(140%); width:auto; max-width:none; white-space:normal; text-align:center; }
+    .toast.show{ transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<main>
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="9" fill="url(#g1)"/>
+        <ellipse cx="24" cy="24" rx="21" ry="9" stroke="#8B7CF6" stroke-width="1.6" opacity=".55"/>
+        <circle cx="45" cy="24" r="3.2" fill="#E8B84B"/>
+        <ellipse cx="24" cy="24" rx="9" ry="21" stroke="#2BC090" stroke-width="1.6" opacity=".5"/>
+        <circle cx="24" cy="3" r="3" fill="#2BC090"/>
+        <defs>
+          <linearGradient id="g1" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8B84B"/>
+            <stop offset="1" stop-color="#8B7CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text">لغاتي</div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="#how">إزاي المسار بيشتغل</a>
+      <a href="#levels">المستويات</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-nav" onclick="showToast('تسجيل الدخول هيتفعّل قريباً')">دخول</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">الرئيسية</a>
+    <a href="#how" onclick="closeMobileMenu()">إزاي المسار بيشتغل</a>
+    <a href="#levels" onclick="closeMobileMenu()">المستويات</a>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">🇬🇧 مسار كامل من الصفر للاحتراف</div>
+      <h1>اتعلم <em>الإنجليزية</em> من أول حرف لحد الطلاقة الكاملة</h1>
+      <p class="lead">المسار مقسّم لخمس مستويات متدرجة، كل مستوى مبني على اللي قبله. تبدأ من الصفر التام (من غير أي خلفية عن اللغة)، وتوصل لمستوى احترافي تقدر بيه تشتغل وتتكلم وتكتب بثقة.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">اختار مستواك دلوقتي</button>
+        <button class="btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">إزاي المسار بيشتغل؟</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>5</b><span>مستويات متدرجة</span></div>
+        <div><b>56</b><span>وحدة تعليمية إجمالاً</span></div>
+        <div><b>0</b><span>خبرة مطلوبة للبدء</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ladder">
+        <div class="ladder-step"><span class="n">5</span><span class="t">احتراف — طلاقة كاملة</span></div>
+        <div class="ladder-step"><span class="n">4</span><span class="t">فوق المتوسط</span></div>
+        <div class="ladder-step"><span class="n">3</span><span class="t">متوسط</span></div>
+        <div class="ladder-step"><span class="n">2</span><span class="t">أساسي</span></div>
+        <div class="ladder-step"><span class="n">1</span><span class="t">من الصفر</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how">
+    <div class="section-head">
+      <div class="kicker">قبل ما تبدأ</div>
+      <h2>إزاي المسار بيشتغل</h2>
+      <p>مش محتاج تعرف حاجة عن الإنجليزية قبل كده، بس اتبع الترتيب</p>
+    </div>
+    <div class="how">
+      <div class="how-card">
+        <span class="ic">🎯</span>
+        <h4>ابدأ بالمستوى الأول</h4>
+        <p>حتى لو أول مرة تشوف اللغة، المستوى الأول مصمم يبدأ معاك من نطق الحروف والأصوات.</p>
+      </div>
+      <div class="how-card">
+        <span class="ic">📚</span>
+        <h4>خلّص وحدات المستوى</h4>
+        <p>كل مستوى فيه مجموعة وحدات، كل وحدة درس + مفردات + تمارين وتنتهي باختبار قصير.</p>
+      </div>
+      <div class="how-card">
+        <span class="ic">🚀</span>
+        <h4>انتقل للمستوى اللي بعده</h4>
+        <p>لما تخلّص مستوى، تكون جاهز تنتقل للي بعده بثقة، لحد ما توصل للاحتراف.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL PATH ============ -->
+  <section class="section" id="levels">
+    <div class="section-head">
+      <div class="kicker">اختار من فين تبدأ</div>
+      <h2>خمس مستويات، من الصفر للاحتراف</h2>
+      <p>لو أول مرة تتعلم إنجليزي، ابدأ بالمستوى الأول. لو عندك خلفية بسيطة، اختار المستوى اللي يناسبك</p>
+    </div>
+
+    <div class="levels-path" id="levelsPath"></div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <div class="cta-band">
+    <div>
+      <h3>مش عارف تبدأ منين؟</h3>
+      <p>لو مش متأكد من مستواك، ابدأ بالمستوى الأول — مش هياخد وقت لو فعلاً عندك أساس</p>
+    </div>
+    <a class="btn-primary" href="level-1.html">ابدأ بالمستوى الأول</a>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="logo">
+      <svg class="logo-mark" style="width:24px;height:24px;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="9" fill="url(#g2)"/>
+        <ellipse cx="24" cy="24" rx="21" ry="9" stroke="#8B7CF6" stroke-width="1.6" opacity=".55"/>
+        <circle cx="45" cy="24" r="3.2" fill="#E8B84B"/>
+        <ellipse cx="24" cy="24" rx="9" ry="21" stroke="#2BC090" stroke-width="1.6" opacity=".5"/>
+        <circle cx="24" cy="3" r="3" fill="#2BC090"/>
+        <defs>
+          <linearGradient id="g2" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8B84B"/>
+            <stop offset="1" stop-color="#8B7CF6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>لغاتي © 2026</span>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="#">تواصل معنا</a>
+      <a href="#">الخصوصية</a>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ LEVEL DATA ============ */
+const levels = [
+  {
+    num:'01', accent:'var(--emerald)', badge:'المستوى الأول', cefr:'من الصفر · Pre-A1',
+    title:'التأسيس الكامل — من غير أي خلفية سابقة',
+    tagline:'مخصص لمين أول مرة يتعامل مع اللغة الإنجليزية خالص. هنا بتتعلم شكل وصوت كل حرف قبل ما تبدأ تكوّن كلمات وجمل.',
+    points:[
+      'الحروف الإنجليزية الـ26 (كابيتال وسمول) ونطق كل حرف',
+      'الأصوات الأساسية وربط الحرف بصوته',
+      'الأرقام من 1 إلى 100',
+      'الألوان والأشكال الأساسية',
+      'التحيات وجمل التعارف القصيرة',
+      'أول 150 كلمة هتستخدمها يوميًا',
+      'تكوين جملة بسيطة زي "This is..." و"I am..."'
+    ],
+    units:'8 وحدات', duration:'4–6 أسابيع', href:'level-1.html'
+  },
+  {
+    num:'02', accent:'var(--sky)', badge:'المستوى الثاني', cefr:'أساسي · A1–A2',
+    title:'بناء الجملة والمواقف اليومية',
+    tagline:'بعد ما اتعلمت الأساسيات، هنا بتبدأ تكوّن جمل كاملة وتستخدمها في مواقف حقيقية بسيطة.',
+    points:[
+      'المضارع البسيط والمضارع المستمر',
+      'الضمائر وأدوات الربط الأساسية',
+      'أيام الأسبوع والشهور والفصول',
+      'أسماء أفراد العائلة والمهن',
+      'مفردات التسوق والطعام',
+      'تكوين أسئلة بسيطة (What / Where / When / Who)',
+      '300 كلمة جديدة'
+    ],
+    units:'10 وحدات', duration:'6–8 أسابيع', href:'level-2.html'
+  },
+  {
+    num:'03', accent:'var(--violet)', badge:'المستوى الثالث', cefr:'متوسط · B1',
+    title:'المحادثة الأطول والتعبير عن نفسك',
+    tagline:'دلوقتي بتقدر تحكي عن حاجات حصلت أو هتحصل، وتوصف تجاربك وآراءك بجمل أوضح.',
+    points:[
+      'الماضي البسيط والماضي المستمر',
+      'صيغ المستقبل (will / going to)',
+      'صفات المقارنة والتفضيل',
+      'وصف الأماكن والرحلات والخطط',
+      'قراءة نصوص قصيرة وفهم الفكرة العامة',
+      'كتابة فقرات بسيطة عن نفسك وحياتك اليومية',
+      '400 كلمة جديدة'
+    ],
+    units:'12 وحدة', duration:'8–10 أسابيع', href:'level-3.html'
+  },
+  {
+    num:'04', accent:'var(--coral)', badge:'المستوى الرابع', cefr:'فوق المتوسط · B2',
+    title:'الدقة في القواعد والتعبير عن الرأي',
+    tagline:'هنا اللغة بتاخد شكل أعمق: أزمنة مركبة، نقاش، وكتابة أكثر تنظيمًا.',
+    points:[
+      'المبني للمجهول (Passive Voice)',
+      'الأزمنة التامة (Present Perfect / Past Perfect)',
+      'جمل الشرط (Conditionals)',
+      'التعبير عن الرأي والاتفاق والاختلاف في نقاش',
+      'الاستماع لمحتوى بسرعة حديث متوسطة',
+      'كتابة مقالات ورسائل رسمية وغير رسمية',
+      '500 كلمة في مجالات العمل والتكنولوجيا والصحة'
+    ],
+    units:'12 وحدة', duration:'10–12 أسبوع', href:'level-4.html'
+  },
+  {
+    num:'05', accent:'var(--gold)', badge:'المستوى الخامس', cefr:'احتراف · C1–C2',
+    title:'الطلاقة الكاملة وإنجليزية بيئة العمل',
+    tagline:'المستوى الأخير قبل ما تبقى ناطق شبه أصلي: تعبيرات اصطلاحية، كتابة احترافية، واستماع بسرعة طبيعية.',
+    points:[
+      'الأساليب اللغوية المتقدمة والتعبيرات الاصطلاحية',
+      'الكتابة الأكاديمية والمهنية (تقارير، إيميلات عمل)',
+      'فهم استماع بسرعة طبيعية (أفلام، بودكاست، نشرات أخبار)',
+      'مناقشة مواضيع معقدة والدفاع عن رأيك بثقة',
+      'إنجليزية المقابلات الشخصية واجتماعات العمل',
+      'التحدث التلقائي من غير ترجمة ذهنية',
+      '600+ كلمة ومصطلح متقدم'
+    ],
+    units:'14 وحدة', duration:'12–16 أسبوع', href:'level-5.html'
+  },
+];
+
+const levelsPath = document.getElementById('levelsPath');
+levels.forEach(lv => {
+  const row = document.createElement('div');
+  row.className = 'level-row';
+  row.style.setProperty('--accent', lv.accent);
+  row.innerHTML = `
+    <span class="ghost-num">${lv.num}</span>
+    <div class="level-top">
+      <span class="level-badge">${lv.badge}</span>
+      <span class="level-cefr">${lv.cefr}</span>
+    </div>
+    <h3>${lv.title}</h3>
+    <p class="tagline">${lv.tagline}</p>
+    <div class="level-grid">
+      <ul>${lv.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      <div class="level-side">
+        <div class="level-meta">
+          <div class="row"><span>عدد الوحدات</span><b>${lv.units}</b></div>
+          <div class="row"><span>المدة التقديرية</span><b>${lv.duration}</b></div>
+        </div>
+        <a class="level-btn" href="${lv.href}">ابدأ هذا المستوى</a>
+      </div>
+    </div>
+  `;
+  levelsPath.appendChild(row);
+});
+
+/* ============ MOBILE MENU ============ */
+function toggleMobileMenu(){
+  document.getElementById('menuToggle').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu(){
+  document.getElementById('menuToggle').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ============ TOAST ============ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
